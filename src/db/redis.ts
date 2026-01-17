@@ -1,6 +1,6 @@
 import { Redis } from "ioredis"
 
-const redisCleint = new Redis()
+const redisCleint = new Redis(process.env.REDIS_URI as string)
 redisCleint.on("connecting", () => {
 	console.log("connecting to redis .....")
 })
